@@ -1,0 +1,5 @@
+{
+  "name": "ExamFlow",
+  "description": "Comprehensive exam preparation, mock tests, flashcards, study planner, and performance analytics platform.",
+  "capabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

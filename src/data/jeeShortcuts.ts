@@ -1,0 +1,280 @@
+export interface JEEShortcut {
+  id: string;
+  subject: 'Physics' | 'Chemistry' | 'Mathematics';
+  title: string;
+  topic: string;
+  frequency: 'Every Year (Must Know)' | 'High Frequency' | 'Time-Saver Secret';
+  formulaOrRule: string;
+  standardMethodTime: string;
+  shortcutTime: string;
+  explanation: string;
+  exampleProblem: {
+    question: string;
+    quickSolution: string;
+    finalAnswer: string;
+  };
+  keyTakeaway: string;
+}
+
+export const JEE_SHORTCUTS: JEEShortcut[] = [
+  // PHYSICS
+  {
+    id: 'phy-1',
+    subject: 'Physics',
+    title: 'Symmetry & Cube Resistor Equivalence Network',
+    topic: 'Current Electricity',
+    frequency: 'Every Year (Must Know)',
+    formulaOrRule: 'Body Diagonal: (5/6)R  ·  Face Diagonal: (3/4)R  ·  Single Edge: (7/12)R',
+    standardMethodTime: '4 - 5 mins with Kirchhoff laws',
+    shortcutTime: '10 seconds flat',
+    explanation: 'For 12 identical resistors R along the edges of a cube, equipotential symmetry nodes allow instant equivalence calculation without solving Kirchhoff loops.',
+    exampleProblem: {
+      question: 'Find equivalent resistance across two opposite body-diagonal corners of a cube made of 12 equal 6Ω resistors.',
+      quickSolution: 'Use body-diagonal shortcut R_eq = (5/6)R = (5/6) × 6 = 5Ω.',
+      finalAnswer: '5 Ω',
+    },
+    keyTakeaway: 'Remember the mnemonic 7 - 3 - 5 over 12 - 4 - 6 (Edge: 7/12, Face: 3/4=9/12, Body: 5/6=10/12).',
+  },
+  {
+    id: 'phy-2',
+    subject: 'Physics',
+    title: 'Pure Rolling Acceleration Down an Incline',
+    topic: 'Rotational Mechanics',
+    frequency: 'Every Year (Must Know)',
+    formulaOrRule: 'a = (g · sin θ) / (1 + K²/R²)',
+    standardMethodTime: '3 mins setting up torque + force equations',
+    shortcutTime: '15 seconds',
+    explanation: 'Substitute the shape factor β = K²/R² directly: Ring=1, Disc=1/2, Solid Sphere=2/5, Hollow Sphere=2/3. Acceleration order is Sphere > Disc > Hollow Sphere > Ring.',
+    exampleProblem: {
+      question: 'A solid sphere and a solid disc of equal radius roll down an incline of 30° from rest. Find acceleration ratio a_sphere / a_disc.',
+      quickSolution: 'a_sphere = g·sin30 / (1 + 2/5) = (5/7)g·sin30. a_disc = g·sin30 / (1 + 1/2) = (2/3)g·sin30. Ratio = (5/7)/(2/3) = 15/14.',
+      finalAnswer: '15 : 14',
+    },
+    keyTakeaway: 'Objects with lower mass distribution ratio K²/R² reach the bottom fastest!',
+  },
+  {
+    id: 'phy-3',
+    subject: 'Physics',
+    title: 'De Broglie Wavelength Quick Voltage Equivalents',
+    topic: 'Modern Physics & Dual Nature',
+    frequency: 'High Frequency',
+    formulaOrRule: 'λ_electron = 12.27 / √V Å  ·  λ_proton = 0.286 / √V Å  ·  λ_alpha = 0.101 / √V Å',
+    standardMethodTime: '2.5 mins calculating h / √(2m q V)',
+    shortcutTime: '10 seconds',
+    explanation: 'Plugging fundamental constants h, m, and q beforehand gives instant numerical multipliers for potential difference V in volts.',
+    exampleProblem: {
+      question: 'What is the de Broglie wavelength of an electron accelerated through 100 V?',
+      quickSolution: 'λ = 12.27 / √100 = 12.27 / 10 = 1.227 Å.',
+      finalAnswer: '1.227 Å (or 0.123 nm)',
+    },
+    keyTakeaway: 'Never compute 6.63×10⁻³⁴ in the exam hall for standard charged particles!',
+  },
+  {
+    id: 'phy-4',
+    subject: 'Physics',
+    title: 'Lens Immersion in Liquid Focal Length Shift',
+    topic: 'Ray Optics',
+    frequency: 'High Frequency',
+    formulaOrRule: 'For glass (μ=1.5) in water (μ=4/3):  f_liquid = 4 × f_air',
+    standardMethodTime: '3 mins with Lens Maker equation ratios',
+    shortcutTime: '5 seconds',
+    explanation: 'Using 1/f = (μ_rel - 1)(1/R1 - 1/R2), when glass (1.5) is immersed in water (4/3), (μ_rel - 1) = (1.5 / 1.333 - 1) = 0.125 = 1/8, whereas in air it was 0.5. Hence f increases exactly 4-fold.',
+    exampleProblem: {
+      question: 'A convex glass lens of focal length 20 cm in air is dipped completely into water. What is its new focal length?',
+      quickSolution: 'f_water = 4 × f_air = 4 × 20 cm = +80 cm.',
+      finalAnswer: '+80 cm',
+    },
+    keyTakeaway: 'Immersing in a medium with refractive index closer to the lens increases focal length 4×.',
+  },
+  {
+    id: 'phy-5',
+    subject: 'Physics',
+    title: 'LC Circuit Equipartition of Energy Point',
+    topic: 'Electromagnetic Oscillations',
+    frequency: 'Time-Saver Secret',
+    formulaOrRule: 'When E_electric = E_magnetic:  q = Q₀ / √2   and   i = I₀ / √2',
+    standardMethodTime: '2 mins equating 1/2 q²/C = 1/2 L i²',
+    shortcutTime: '10 seconds',
+    explanation: 'Total energy is E = Q₀² / (2C). At equipartition each component holds E/2, giving q²/2C = Q₀²/4C ⇒ q = Q₀/√2.',
+    exampleProblem: {
+      question: 'In an oscillating LC circuit with peak capacitor charge Q₀, at what charge is energy equally divided between inductor and capacitor?',
+      quickSolution: 'Directly q = Q₀ / √2 ≈ 0.707 Q₀.',
+      finalAnswer: 'Q₀ / √2',
+    },
+    keyTakeaway: 'Equipartition in any harmonic oscillator occurs at 1/√2 of the peak amplitude.',
+  },
+
+  // MATHEMATICS
+  {
+    id: 'math-1',
+    subject: 'Mathematics',
+    title: "King's Rule in Definite Integrals",
+    topic: 'Definite Integration',
+    frequency: 'Every Year (Must Know)',
+    formulaOrRule: '∫[a to b] f(x) / [f(x) + f(a+b-x)] dx = (b - a) / 2',
+    standardMethodTime: '3 - 4 mins with substitution & addition',
+    shortcutTime: '5 seconds',
+    explanation: "Whenever the integrand fits the symmetric complementary form f(x) / (f(x) + f(a+b-x)), integrating yields 2I = ∫[a to b] 1 dx = b - a, hence I = (b-a)/2.",
+    exampleProblem: {
+      question: 'Evaluate ∫[0 to π/2] (√sin x) / (√sin x + √cos x) dx.',
+      quickSolution: 'Here a=0, b=π/2. Since sin(π/2 - x) = cos x, this satisfies King’s property. I = (π/2 - 0) / 2 = π/4.',
+      finalAnswer: 'π / 4',
+    },
+    keyTakeaway: 'Look for sin/cos, ln(x)/ln(a+b-x), or e^x expressions between 0 and π/2 or a to b.',
+  },
+  {
+    id: 'math-2',
+    subject: 'Mathematics',
+    title: 'Wallis Formula for Powers of Trig Integrals',
+    topic: 'Integral Calculus',
+    frequency: 'High Frequency',
+    formulaOrRule: '∫[0 to π/2] sinⁿ x dx = [(n-1)(n-3)...] / [n(n-2)...] × (π/2 if n is even, 1 if odd)',
+    standardMethodTime: '4 mins using reduction formulas step-by-step',
+    shortcutTime: '15 seconds',
+    explanation: 'Multiply consecutive odd or even factors in numerator and denominator descending by 2 down to 1 or 2.',
+    exampleProblem: {
+      question: 'Evaluate ∫[0 to π/2] sin⁶ x dx.',
+      quickSolution: 'n=6 (even). Numerator: 5 × 3 × 1. Denominator: 6 × 4 × 2. Multiplier: π/2. Result: (15/48) × (π/2) = (5/16) × (π/2) = 5π/32.',
+      finalAnswer: '5π / 32',
+    },
+    keyTakeaway: 'Wallis formula solves high powers like sin⁸x or cos⁷x in under 15 seconds.',
+  },
+  {
+    id: 'math-3',
+    subject: 'Mathematics',
+    title: 'Chord of Contact & Midpoint Conic Hacks',
+    topic: 'Coordinate Geometry (Conics)',
+    frequency: 'Every Year (Must Know)',
+    formulaOrRule: 'Tangent from point on curve: T = 0  ·  Chord with midpoint (x₁, y₁): T = S₁',
+    standardMethodTime: '4 mins setting up parametric equations',
+    shortcutTime: '20 seconds',
+    explanation: 'Replace x² → x·x₁, y² → y·y₁, 2x → x+x₁, 2y → y+y₁ to form T. S₁ is substituting (x₁, y₁) into the curve equation S.',
+    exampleProblem: {
+      question: 'Find equation of the chord of ellipse x²/16 + y²/9 = 1 whose midpoint is (2, 1).',
+      quickSolution: 'T = (x·2)/16 + (y·1)/9 - 1 = x/8 + y/9 - 1. S₁ = 4/16 + 1/9 - 1 = 1/4 + 1/9 - 1 = -23/36. T = S₁ ⇒ x/8 + y/9 = 1/4 + 1/9 = 13/36 ⇒ 9x + 8y = 26.',
+      finalAnswer: '9x + 8y = 26',
+    },
+    keyTakeaway: 'T = S₁ applies universally to parabolas, ellipses, hyperbolas, and circles!',
+  },
+  {
+    id: 'math-4',
+    subject: 'Mathematics',
+    title: 'Shortest Distance Between Skew Lines Vector Formula',
+    topic: '3D Geometry & Vectors',
+    frequency: 'Every Year (Must Know)',
+    formulaOrRule: 'd = | (a₂ - a₁) · (b₁ × b₂) | / | b₁ × b₂ |',
+    standardMethodTime: '5 mins finding foot of perpendicular coordinates',
+    shortcutTime: '45 seconds',
+    explanation: 'The shortest distance between lines r = a₁ + λb₁ and r = a₂ + μb₂ is the scalar projection of (a₂ - a₁) along the normal vector (b₁ × b₂).',
+    exampleProblem: {
+      question: 'If (a₂ - a₁) = 2i + j - k and unit normal n = (b₁ × b₂)/|b₁ × b₂| has dot product 3, what is distance d?',
+      quickSolution: 'd = | (a₂ - a₁) · n | = | 3 | = 3 units.',
+      finalAnswer: '3 units',
+    },
+    keyTakeaway: 'Compute cross product b₁ × b₂ first; if lines intersect, the numerator determinant is 0.',
+  },
+  {
+    id: 'math-5',
+    subject: 'Mathematics',
+    title: '1^∞ Indeterminate Limit Exponential Hack',
+    topic: 'Calculus Limits',
+    frequency: 'High Frequency',
+    formulaOrRule: 'lim [f(x)]^(g(x)) = e^( lim [f(x) - 1] · g(x) )',
+    standardMethodTime: '3 mins taking natural log on both sides',
+    shortcutTime: '20 seconds',
+    explanation: 'Whenever a limit has 1^∞ form, transform base into 1 + (f(x)-1) and evaluate the product in the exponent directly.',
+    exampleProblem: {
+      question: 'Evaluate lim (x→0) (1 + 3x)^(2/x).',
+      quickSolution: 'Form is 1^∞. Exponent = lim (x→0) [(1 + 3x) - 1] · (2/x) = lim (x→0) 3x · (2/x) = 6. Answer = e⁶.',
+      finalAnswer: 'e⁶',
+    },
+    keyTakeaway: 'Converts difficult logarithmic derivations into simple single-line polynomial limits.',
+  },
+
+  // CHEMISTRY
+  {
+    id: 'chem-1',
+    subject: 'Chemistry',
+    title: 'Spin-Only Magnetic Moment Integer Trick',
+    topic: 'Coordination Compounds & d-Block',
+    frequency: 'Every Year (Must Know)',
+    formulaOrRule: 'μ = √(n(n+2)) BM  ⇒  The integer before decimal IS the number of unpaired electrons (n)!',
+    standardMethodTime: '2 mins calculating roots',
+    shortcutTime: '3 seconds',
+    explanation: 'μ values: n=1 → 1.73 BM, n=2 → 2.83 BM, n=3 → 3.87 BM, n=4 → 4.90 BM, n=5 → 5.92 BM. If given μ = 3.89 BM, n is immediately 3.',
+    exampleProblem: {
+      question: 'A transition metal complex has a magnetic moment of 4.90 BM. How many unpaired electrons does it possess?',
+      quickSolution: 'The integer part is 4, so n = 4 unpaired electrons.',
+      finalAnswer: '4 unpaired electrons',
+    },
+    keyTakeaway: 'Decimal never lies: 1.7x (1), 2.8x (2), 3.8x (3), 4.9x (4), 5.9x (5).',
+  },
+  {
+    id: 'chem-2',
+    subject: 'Chemistry',
+    title: "SN1 vs SN2 Fast Decision Matrix",
+    topic: 'Organic Reaction Mechanisms',
+    frequency: 'Every Year (Must Know)',
+    formulaOrRule: '3° Substrate + Polar Protic (H₂O, EtOH) = SN1  ·  1° Substrate + Polar Aprotic (DMSO, DMF, Acetone) = SN2',
+    standardMethodTime: '3 mins evaluating transition states',
+    shortcutTime: '15 seconds',
+    explanation: 'SN1 forms a carbocation (racemization, rearrangement possible); SN2 is single-step backside attack (Walden inversion, bulky groups strongly hinder rate: Me > 1° > 2° >> 3°).',
+    exampleProblem: {
+      question: 'Which reacts faster with NaCN in DMF: 1-bromobutane or 2-bromobutane?',
+      quickSolution: 'DMF is polar aprotic, favoring SN2. 1-bromobutane is 1° (least steric hindrance), so it reacts much faster than 2°.',
+      finalAnswer: '1-bromobutane',
+    },
+    keyTakeaway: 'Aprotic solvent + primary substrate always triggers the SN2 fast-lane.',
+  },
+  {
+    id: 'chem-3',
+    subject: 'Chemistry',
+    title: "Van 't Hoff Factor & Degree of Dissociation Shortcut",
+    topic: 'Solutions & Colligative Properties',
+    frequency: 'High Frequency',
+    formulaOrRule: 'Dissociation: i = 1 + (n - 1)α   ⇒   α = (i - 1) / (n - 1)',
+    standardMethodTime: '2.5 mins drawing ICE table for ions',
+    shortcutTime: '10 seconds',
+    explanation: 'n is total ions produced per molecule (e.g. K₄[Fe(CN)₆] gives 4 K⁺ + 1 complex = 5 ions). For association: i = 1 + (1/n - 1)α.',
+    exampleProblem: {
+      question: 'For K₂SO₄ (n=3), if experimental i = 2.6, find degree of dissociation α.',
+      quickSolution: 'α = (2.6 - 1) / (3 - 1) = 1.6 / 2 = 0.80 or 80%.',
+      finalAnswer: '80% (α = 0.8)',
+    },
+    keyTakeaway: 'For complete dissociation (α=1), i is simply equal to n (total ions).',
+  },
+  {
+    id: 'chem-4',
+    subject: 'Chemistry',
+    title: 'Reaction Order vs Half-Life Proportionality Rule',
+    topic: 'Chemical Kinetics',
+    frequency: 'High Frequency',
+    formulaOrRule: 't_{1/2} ∝ 1 / (a₀)^(n-1)   where n = reaction order',
+    standardMethodTime: '3 mins integrating differential rate laws',
+    shortcutTime: '15 seconds',
+    explanation: 'Zero order: t_{1/2} ∝ a₀. First order: t_{1/2} independent of a₀. Second order: t_{1/2} ∝ 1/a₀.',
+    exampleProblem: {
+      question: 'When initial reactant concentration is doubled, half-life is halved. What is the order of the reaction?',
+      quickSolution: 't_{1/2} ∝ 1/a₀ implies n - 1 = 1 ⇒ n = 2 (Second order).',
+      finalAnswer: 'Second Order (n = 2)',
+    },
+    keyTakeaway: 'If doubling concentration leaves t_{1/2} unchanged, it is ALWAYS 1st order.',
+  },
+  {
+    id: 'chem-5',
+    subject: 'Chemistry',
+    title: 'Crystal Field Stabilization Energy (CFSE) Quick Calculation',
+    topic: 'Coordination Chemistry',
+    frequency: 'Time-Saver Secret',
+    formulaOrRule: 'CFSE (Octahedral) = [ -0.4 · n(t₂g) + 0.6 · n(e_g) ] · Δ₀ + n(P) · P',
+    standardMethodTime: '3 mins filling orbitals and deriving fractions',
+    shortcutTime: '20 seconds',
+    explanation: 't₂g orbitals are stabilized by -0.4 Δ₀ each (-2/5), and e_g orbitals are destabilized by +0.6 Δ₀ each (+3/5).',
+    exampleProblem: {
+      question: 'Calculate CFSE for high-spin d⁵ octahedral complex (e.g., [Fe(H₂O)₆]³⁺).',
+      quickSolution: 'High spin d⁵ configuration is t₂g³ e_g². CFSE = (-0.4 × 3 + 0.6 × 2) Δ₀ = (-1.2 + 1.2) Δ₀ = 0 Δ₀.',
+      finalAnswer: '0 Δ₀',
+    },
+    keyTakeaway: 'High-spin d⁵ and d¹⁰ have zero net CFSE!',
+  },
+];

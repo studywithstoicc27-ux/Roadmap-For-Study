@@ -1,0 +1,100 @@
+[
+  {
+    "id": "disc-mxpzxcbx-njkt",
+    "title": "How to quickly evaluate limit of sum using integration?",
+    "subject": "Mathematics",
+    "chapter": "Definite Integrals",
+    "author": "Sneha (AIR Target < 500)",
+    "question": "Whenever we have lim (n->inf) (1/n) sum f(r/n), what are the limits of integration if r goes from 1 to 2n?",
+    "tags": [
+      "RiemannSum",
+      "CalculusShortcut"
+    ],
+    "upvotes": 1,
+    "createdAt": "2026-12-16T10:37:03.789Z",
+    "replies": []
+  },
+  {
+    "id": "disc-1",
+    "title": "Friction direction during rolling without slipping on a horizontal plane",
+    "subject": "Physics",
+    "chapter": "Rotational Mechanics",
+    "author": "Aarav (JEE 2027 Aspirant)",
+    "question": "When a solid cylinder is pulled by a horizontal force F at its highest point, what is the direction and magnitude of friction for pure rolling?",
+    "tags": [
+      "RollingMotion",
+      "Friction",
+      "Torque"
+    ],
+    "upvotes": 15,
+    "createdAt": "2026-12-16T05:36:55.597Z",
+    "replies": [
+      {
+        "id": "rep-1",
+        "author": "ExamFlow AI Master Tutor",
+        "role": "ai_tutor",
+        "content": "Use the torque vs force equation: F - f = M·a and (F·R + f·R) = I·α. For pure rolling, a = R·α. Substituting I = (1/2)M R² yields: friction f = +F/3 acting in the FORWARD direction! This often surprises students because pulling at the top creates excessive clockwise angular acceleration, so friction acts forward to accelerate the center of mass linearly to maintain rolling.",
+        "createdAt": "2026-12-16T06:36:55.597Z",
+        "upvotes": 9
+      },
+      {
+        "id": "rep-mxpzxcbs-dd7p",
+        "author": "Rohan K.",
+        "role": "student",
+        "content": "Great explanation on forward friction!",
+        "createdAt": "2026-12-16T10:37:03.784Z",
+        "upvotes": 0
+      }
+    ]
+  },
+  {
+    "id": "disc-2",
+    "title": "How to reliably handle Leibniz differentiation when both limits are functions of x",
+    "subject": "Mathematics",
+    "chapter": "Definite Integrals",
+    "author": "Priya (Targeting IIT Bombay)",
+    "question": "If F(x) = ∫[u(x) to v(x)] f(t) dt, does differentiating with respect to x require differentiating the integrand or just the upper/lower bounds?",
+    "tags": [
+      "LeibnizRule",
+      "Calculus",
+      "Limits"
+    ],
+    "upvotes": 19,
+    "createdAt": "2026-12-16T01:36:55.597Z",
+    "replies": [
+      {
+        "id": "rep-2",
+        "author": "ExamFlow AI Master Tutor",
+        "role": "ai_tutor",
+        "content": "The complete Leibniz formula is: d/dx F(x) = f(v(x)) · v'(x) - f(u(x)) · u'(x) + ∫[u(x) to v(x)] (∂f/∂x) dt. When the integrand f(t) does NOT explicitly contain x (which is the case in 95% of JEE Main questions), the integral term vanishes! Simply plug the upper limit and multiply by its derivative, then subtract the lower limit plugged in times its derivative.",
+        "createdAt": "2026-12-16T02:36:55.597Z",
+        "upvotes": 12
+      }
+    ]
+  },
+  {
+    "id": "disc-3",
+    "title": "Why is [Co(NH3)6]3+ diamagnetic while [CoF6]3- is paramagnetic with 4 unpaired electrons?",
+    "subject": "Chemistry",
+    "chapter": "Coordination Compounds",
+    "author": "Rohan (Class 12 Revision)",
+    "question": "Both complexes have cobalt in the +3 oxidation state (d6 configuration). Why do their magnetic properties differ so drastically?",
+    "tags": [
+      "CFT",
+      "SpectrochemicalSeries",
+      "MagneticMoment"
+    ],
+    "upvotes": 16,
+    "createdAt": "2026-12-15T20:36:55.597Z",
+    "replies": [
+      {
+        "id": "rep-3",
+        "author": "ExamFlow AI Master Tutor",
+        "role": "ai_tutor",
+        "content": "NH3 is a strong field ligand for Co3+, causing large crystal field splitting (Δ₀ > P, pairing energy). Thus all 6 d-electrons pair up in the lower t2g level (t2g⁶ eg⁰), resulting in 0 unpaired electrons (diamagnetic). In contrast, F- is a weak field halogen ligand (Δ₀ < P), so electrons occupy orbitals singly first: t2g⁴ eg², leaving 4 unpaired electrons with spin-only magnetic moment μ = √(4(4+2)) = √24 ≈ 4.90 BM (paramagnetic).",
+        "createdAt": "2026-12-15T22:36:55.597Z",
+        "upvotes": 11
+      }
+    ]
+  }
+]
